@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob: https://localreplyloop.goatcounter.com; style-src 'self'; script-src 'self'; connect-src 'self'; font-src 'self'; media-src 'self' blob:; base-uri 'self'; form-action 'self'; object-src 'none'" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="theme-color" content="#0b1220" />
+    <meta name="description" content="Play Drakeholt: an endless voxel world in your browser. Build, dig and explore. Free, no download, no sign-up." />
+    <link rel="icon" href="./src/static/mark.svg" type="image/svg+xml" />
+    <title>Play Drakeholt · White Dragon</title>
+  </head>
+  <body>
+    <script type="module" src="./src/main.ts"></script>
+    <a href="../" title="Back to Drakeholt" class="github"><img src="./src/static/mark.svg" alt="" width="26" height="26" />Drakeholt</a>
+    <div class="menu start">
+      <h1 class="brandline">Drakeholt</h1>
+      <p class="tagline">An endless voxel world. Build anything.</p>
+      <button id="play" class="button">Play</button>
+      <button id="save" class="button">Load Game</button>
+      <button id="setting" class="button">Settings</button>
+      <button id="feature" class="button">Controls</button>
+      <button id="exit" class="button">Exit</button>
+      <footer class="footer">A White Dragon game, built on open-source code by Yulei Zhu (MIT). <a href="../licences.html">Licences</a> · <a href="../privacy.html">Privacy</a></footer>
+    </div>
+
+    <div class="features hidden">
+      <p>
+        <b>Left-click</b> remove block<br />
+        <b>Right-click</b> place block<br />
+        <b>Wheel or 1–7</b> change block<br />
+        <b>W A S D</b> move<br />
+        <b>Space</b> jump, or fly up<br />
+        <b>Q</b> switch walk / fly<br />
+        <b>Shift</b> crouch, or fly down<br />
+        <b>F</b> full screen<br />
+        <b>E</b> menu<br />
+      </p>
+      <button id="back" class="button">Back</button>
+    </div>
+
+    <div class="settings hidden">
+      <p id="distance">Render Distance: 3</p>
+      <input type="range" id="distance-input" min="1" max="8" value="3" step="1" aria-label="Render distance" />
+      <p id="fov">Field of View: 70</p>
+      <input type="range" id="fov-input" min="40" max="100" value="70" step="1" aria-label="Field of view" />
+      <p id="music">Sound: On</p>
+      <input type="range" id="music-input" min="0" max="1" value="1" step="1" aria-label="Sound on or off" />
+      <br />
+      <button id="setting-back" class="button">Apply</button>
+    </div>
+
+    <div class="save-modal hidden">Game saved</div>
+    <div class="load-modal hidden">Game loaded</div>
+  </body>
+</html>
