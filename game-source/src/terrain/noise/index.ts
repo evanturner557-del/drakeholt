@@ -20,7 +20,7 @@ export default class Noise {
   treeSeed = this.seed * 0.7
   treeGap = 2
   treeAmp = 6
-  treeHeight = 10
+  treeHeight = 5
   treeThreshold = 4
 
   leafSeed = this.seed * 0.8

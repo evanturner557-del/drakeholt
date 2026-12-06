@@ -32,12 +32,12 @@ export default class Core {
 
   initScene = () => {
     this.scene = new THREE.Scene()
-    const backgroundColor = 0xa7d3f0
+    const backgroundColor = 0x8aa3ad
 
     this.scene.fog = new THREE.Fog(backgroundColor, 24, 92)
     this.scene.background = new THREE.Color(backgroundColor)
 
-    const sunLight = new THREE.PointLight(0xfff4e0, 0.75)
+    const sunLight = new THREE.PointLight(0xffe1c2, 0.8)
     sunLight.position.set(500, 500, 500)
     this.scene.add(sunLight)
 
@@ -45,7 +45,7 @@ export default class Core {
     sunLight2.position.set(-500, 500, -500)
     this.scene.add(sunLight2)
 
-    const reflectionLight = new THREE.AmbientLight(0x5a6272)
+    const reflectionLight = new THREE.AmbientLight(0x4a5560)
     this.scene.add(reflectionLight)
   }
 

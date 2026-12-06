@@ -15,12 +15,11 @@ export default class UI {
     this.joystick = new Joystick(control)
 
     this.crossHair.className = 'cross-hair'
-    this.crossHair.innerHTML = '+'
     document.body.appendChild(this.crossHair)
 
     // play
     this.play?.addEventListener('click', () => {
-      if (this.play?.innerHTML === 'Play') {
+      if (this.play?.innerHTML === 'Start a world') {
         this.onPlay()
 
         // reset game
@@ -40,7 +39,7 @@ export default class UI {
 
     // save load
     this.save?.addEventListener('click', () => {
-      if (this.save?.innerHTML === 'Save and Exit') {
+      if (this.save?.innerHTML === 'Save and leave') {
         // save game
         window.localStorage.setItem(
           'block',
@@ -111,14 +110,14 @@ export default class UI {
     // render distance
     this.distanceInput?.addEventListener('input', (e: Event) => {
       if (this.distance && e.target instanceof HTMLInputElement) {
-        this.distance.innerHTML = `Render Distance: ${e.target.value}`
+        this.distance.innerHTML = `View distance: ${e.target.value}`
       }
     })
 
     // fov
     this.fovInput?.addEventListener('input', (e: Event) => {
       if (this.fov && e.target instanceof HTMLInputElement) {
-        this.fov.innerHTML = `Field of View: ${e.target.value}`
+        this.fov.innerHTML = `Lens angle: ${e.target.value}`
         control.camera.fov = parseInt(e.target.value)
         control.camera.updateProjectionMatrix()
       }
@@ -144,7 +143,7 @@ export default class UI {
         terrain.initBlocks()
         terrain.generate()
         terrain.scene.fog = new THREE.Fog(
-          0xa7d3f0,
+          0x8aa3ad,
           terrain.distance * 8,
           terrain.distance * 24 + 20
         )
@@ -154,7 +153,7 @@ export default class UI {
     // menu and fullscreen
     document.body.addEventListener('keydown', (e: KeyboardEvent) => {
       // menu
-      if (e.key === 'e' && document.pointerLockElement) {
+      if ((e.key === 'm' || e.key === 'M') && document.pointerLockElement) {
         !isMobile && control.control.unlock()
       }
 
@@ -242,14 +241,14 @@ export default class UI {
   onPause = () => {
     this.menu?.classList.remove('hidden')
     this.crossHair.classList.add('hidden')
-    this.save && (this.save.innerHTML = 'Save and Exit')
+    this.save && (this.save.innerHTML = 'Save and leave')
     this.github && this.github.classList.remove('hidden')
   }
 
   onExit = () => {
     this.menu?.classList.add('start')
-    this.play && (this.play.innerHTML = 'Play')
-    this.save && (this.save.innerHTML = 'Load Game')
+    this.play && (this.play.innerHTML = 'Start a world')
+    this.save && (this.save.innerHTML = 'Continue')
     this.feature?.classList.remove('hidden')
   }
 

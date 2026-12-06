@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "license": "MIT",
   "author": "Yulei Zhu",
-  "description": "Drakeholt voxel sandbox (White Dragon edition of vyse12138/minecraft-threejs, MIT)",
+  "description": "Drakeholt voxel world (White Dragon; built on Yulei Zhu's MIT engine)",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

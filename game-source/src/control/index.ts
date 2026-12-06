@@ -86,12 +86,9 @@ export default class Control {
     BlockType.stone,
     BlockType.tree,
     BlockType.wood,
-    BlockType.diamond,
-    BlockType.quartz,
-    BlockType.glass,
-    BlockType.grass,
-    BlockType.grass,
-    BlockType.grass
+    BlockType.crystal,
+    BlockType.chalk,
+    BlockType.glass
   ]
   holdingIndex = 0
   wheelGap = false
@@ -292,10 +289,10 @@ export default class Control {
             block.object.getMatrixAt(block.instanceId!, matrix)
             const position = new THREE.Vector3().setFromMatrixPosition(matrix)
 
-            // don't remove bedrock
+            // don't remove the foundation layer
             if (
               (BlockType[block.object.name as any] as unknown as BlockType) ===
-              BlockType.bedrock
+              BlockType.foundation
             ) {
               this.terrain.generateAdjacentBlocks(position)
               return
@@ -474,10 +471,10 @@ export default class Control {
       }, 100)
       if (e.deltaY > 0) {
         this.holdingIndex++
-        this.holdingIndex > 9 && (this.holdingIndex = 0)
+        this.holdingIndex > 6 && (this.holdingIndex = 0)
       } else if (e.deltaY < 0) {
         this.holdingIndex--
-        this.holdingIndex < 0 && (this.holdingIndex = 9)
+        this.holdingIndex < 0 && (this.holdingIndex = 6)
       }
       this.holdingBlock =
         this.holdingBlocks[this.holdingIndex] ?? BlockType.grass

@@ -1,19 +1,18 @@
 import * as THREE from 'three'
 import stone from '../../static/tex/stone.png'
-import coal_ore from '../../static/tex/coal_ore.png'
-import iron_ore from '../../static/tex/iron_ore.png'
-import grass_side from '../../static/tex/grass_side.png'
-import grass_top_green from '../../static/tex/grass_top.png'
-import dirt from '../../static/tex/dirt.png'
-import oak_log from '../../static/tex/log.png'
-import oak_log_top from '../../static/tex/log_top.png'
-import oak_leaves from '../../static/tex/leaves.png'
+import flint from '../../static/tex/flint.png'
+import turf_side from '../../static/tex/turf_side.png'
+import turf_top from '../../static/tex/turf.png'
+import soil from '../../static/tex/soil.png'
+import trunk from '../../static/tex/trunk.png'
+import trunk_end from '../../static/tex/trunk_end.png'
+import canopy from '../../static/tex/canopy.png'
 import sand from '../../static/tex/sand.png'
-import oak_wood from '../../static/tex/planks.png'
-import diamond from '../../static/tex/crystal.png'
-import quartz from '../../static/tex/chalk.png'
+import boards from '../../static/tex/boards.png'
+import crystal from '../../static/tex/crystal.png'
+import chalk from '../../static/tex/chalk.png'
 import glass from '../../static/tex/glass.png'
-import bedrock from '../../static/tex/bedrock.png'
+import foundation from '../../static/tex/foundation.png'
 
 export enum MaterialType {
   grass = 'grass',
@@ -21,94 +20,89 @@ export enum MaterialType {
   tree = 'tree',
   leaf = 'leaf',
   sand = 'sand',
-  // water = 'water',
   stone = 'stone',
-  coal = 'coal',
+  flint = 'flint',
   wood = 'wood',
-  diamond = 'diamond',
-  quartz = 'quartz',
+  crystal = 'crystal',
+  chalk = 'chalk',
   glass = 'glass',
-  bedrock = 'bedrock'
+  foundation = 'foundation'
 }
-let loader = new THREE.TextureLoader()
 
-// load texture
-const grassTopMaterial = loader.load(grass_top_green)
-const grassMaterial = loader.load(grass_side)
-const treeMaterial = loader.load(oak_log)
-const treeTopMaterial = loader.load(oak_log_top)
-const dirtMaterial = loader.load(dirt)
+const loader = new THREE.TextureLoader()
+
+const turfTopMaterial = loader.load(turf_top)
+const turfSideMaterial = loader.load(turf_side)
+const trunkMaterial = loader.load(trunk)
+const trunkEndMaterial = loader.load(trunk_end)
+const soilMaterial = loader.load(soil)
 const stoneMaterial = loader.load(stone)
-const coalMaterial = loader.load(coal_ore)
-const ironMaterial = loader.load(iron_ore)
-const leafMaterial = loader.load(oak_leaves)
+const flintMaterial = loader.load(flint)
+const canopyMaterial = loader.load(canopy)
 const sandMaterial = loader.load(sand)
-// const waterMaterial = loader.load(water)
-const woodMaterial = loader.load(oak_wood)
-const diamondMaterial = loader.load(diamond)
-const quartzMaterial = loader.load(quartz)
+const boardsMaterial = loader.load(boards)
+const crystalMaterial = loader.load(crystal)
+const chalkMaterial = loader.load(chalk)
 const glassMaterial = loader.load(glass)
-const bedrockMaterial = loader.load(bedrock)
+const foundationMaterial = loader.load(foundation)
 
-// pixelate texture
-grassTopMaterial.magFilter = THREE.NearestFilter
-grassMaterial.magFilter = THREE.NearestFilter
-treeMaterial.magFilter = THREE.NearestFilter
-treeTopMaterial.magFilter = THREE.NearestFilter
-dirtMaterial.magFilter = THREE.NearestFilter
-stoneMaterial.magFilter = THREE.NearestFilter
-coalMaterial.magFilter = THREE.NearestFilter
-ironMaterial.magFilter = THREE.NearestFilter
-leafMaterial.magFilter = THREE.NearestFilter
-sandMaterial.magFilter = THREE.NearestFilter
-// waterMaterial.magFilter = THREE.NearestFilter
-woodMaterial.magFilter = THREE.NearestFilter
-diamondMaterial.magFilter = THREE.NearestFilter
-quartzMaterial.magFilter = THREE.NearestFilter
-glassMaterial.magFilter = THREE.NearestFilter
-bedrockMaterial.magFilter = THREE.NearestFilter
+// Soft filtering so 32px tiles read as painted ceramic, not crunchy default-pack pixels.
+const all = [
+  turfTopMaterial,
+  turfSideMaterial,
+  trunkMaterial,
+  trunkEndMaterial,
+  soilMaterial,
+  stoneMaterial,
+  flintMaterial,
+  canopyMaterial,
+  sandMaterial,
+  boardsMaterial,
+  crystalMaterial,
+  chalkMaterial,
+  glassMaterial,
+  foundationMaterial
+]
+for (const tex of all) {
+  tex.magFilter = THREE.LinearFilter
+  tex.minFilter = THREE.LinearMipmapLinearFilter
+  tex.generateMipmaps = true
+}
 
 export default class Materials {
   materials = {
     grass: [
-      new THREE.MeshStandardMaterial({ map: grassMaterial }),
-      new THREE.MeshStandardMaterial({ map: grassMaterial }),
-      new THREE.MeshStandardMaterial({
-        map: grassTopMaterial
-      }),
-      new THREE.MeshStandardMaterial({ map: dirtMaterial }),
-      new THREE.MeshStandardMaterial({ map: grassMaterial }),
-      new THREE.MeshStandardMaterial({ map: grassMaterial })
+      new THREE.MeshStandardMaterial({ map: turfSideMaterial }),
+      new THREE.MeshStandardMaterial({ map: turfSideMaterial }),
+      new THREE.MeshStandardMaterial({ map: turfTopMaterial }),
+      new THREE.MeshStandardMaterial({ map: soilMaterial }),
+      new THREE.MeshStandardMaterial({ map: turfSideMaterial }),
+      new THREE.MeshStandardMaterial({ map: turfSideMaterial })
     ],
-    dirt: new THREE.MeshStandardMaterial({ map: dirtMaterial }),
+    dirt: new THREE.MeshStandardMaterial({ map: soilMaterial }),
     sand: new THREE.MeshStandardMaterial({ map: sandMaterial }),
     tree: [
-      new THREE.MeshStandardMaterial({ map: treeMaterial }),
-      new THREE.MeshStandardMaterial({ map: treeMaterial }),
-      new THREE.MeshStandardMaterial({ map: treeTopMaterial }),
-      new THREE.MeshStandardMaterial({ map: treeTopMaterial }),
-      new THREE.MeshStandardMaterial({ map: treeMaterial }),
-      new THREE.MeshStandardMaterial({ map: treeMaterial })
+      new THREE.MeshStandardMaterial({ map: trunkMaterial }),
+      new THREE.MeshStandardMaterial({ map: trunkMaterial }),
+      new THREE.MeshStandardMaterial({ map: trunkEndMaterial }),
+      new THREE.MeshStandardMaterial({ map: trunkEndMaterial }),
+      new THREE.MeshStandardMaterial({ map: trunkMaterial }),
+      new THREE.MeshStandardMaterial({ map: trunkMaterial })
     ],
     leaf: new THREE.MeshStandardMaterial({
-      map: leafMaterial,
-            transparent: true
+      map: canopyMaterial,
+      transparent: true
     }),
-    // water: new THREE.MeshStandardMaterial({
-    //   map: waterMaterial,
-    //   transparent: true,
-    //   opacity: 0.7
-    // }),
     stone: new THREE.MeshStandardMaterial({ map: stoneMaterial }),
-    coal: new THREE.MeshStandardMaterial({ map: coalMaterial }),
-    wood: new THREE.MeshStandardMaterial({ map: woodMaterial }),
-    diamond: new THREE.MeshStandardMaterial({ map: diamondMaterial }),
-    quartz: new THREE.MeshStandardMaterial({ map: quartzMaterial }),
+    flint: new THREE.MeshStandardMaterial({ map: flintMaterial }),
+    wood: new THREE.MeshStandardMaterial({ map: boardsMaterial }),
+    crystal: new THREE.MeshStandardMaterial({ map: crystalMaterial }),
+    chalk: new THREE.MeshStandardMaterial({ map: chalkMaterial }),
     glass: new THREE.MeshStandardMaterial({
       map: glassMaterial,
       transparent: true
     }),
-    bedrock: new THREE.MeshStandardMaterial({ map: bedrockMaterial })
+    foundation: new THREE.MeshStandardMaterial({ map: foundationMaterial })
   }
 
   get = (

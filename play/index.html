@@ -6,12 +6,12 @@
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob: https://localreplyloop.goatcounter.com; style-src 'self'; script-src 'self'; connect-src 'self'; font-src 'self'; media-src 'self' blob:; base-uri 'self'; form-action 'self'; object-src 'none'" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="theme-color" content="#0b1220" />
-    <meta name="description" content="Play Drakeholt: an endless voxel world in your browser. Build, dig and explore. Free, no download, no sign-up." />
+    <meta name="description" content="Play Drakeholt: an endless voxel world in your browser. Shape the land and take to the air. Free, no download, no sign-up." />
     <link rel="icon" href="./assets/mark.bbf951a0.svg" type="image/svg+xml" />
     <title>Play Drakeholt · White Dragon</title>
-    <script type="module" crossorigin src="./assets/index.d6f294be.js"></script>
-    <link rel="modulepreload" href="./assets/vendor.985b46c5.js">
-    <link rel="stylesheet" href="./assets/index.42aa466d.css">
+    <script type="module" crossorigin src="./assets/index.22a0f3ab.js"></script>
+    <link rel="modulepreload" href="./assets/vendor.9059b55c.js">
+    <link rel="stylesheet" href="./assets/index.4e845dde.css">
     <script src="../assets/analytics.js" defer></script>
   </head>
   <body>
@@ -19,35 +19,35 @@
     <a href="../" title="Back to Drakeholt" class="github"><img src="./assets/mark.bbf951a0.svg" alt="" width="26" height="26" />Drakeholt</a>
     <div class="menu start">
       <h1 class="brandline">Drakeholt</h1>
-      <p class="tagline">An endless voxel world. Build anything.</p>
-      <button id="play" class="button">Play</button>
-      <button id="save" class="button">Load Game</button>
+      <p class="tagline">A twilight land that never ends. Shape it as you like.</p>
+      <button id="play" class="button">Start a world</button>
+      <button id="save" class="button">Continue</button>
       <button id="setting" class="button">Settings</button>
       <button id="feature" class="button">Controls</button>
       <button id="exit" class="button">Exit</button>
-      <footer class="footer">A White Dragon game, built on open-source code by Yulei Zhu (MIT). <a href="../licences.html">Licences</a> · <a href="../privacy.html">Privacy</a></footer>
+      <footer class="footer">An independent White Dragon game, built on open-source code by Yulei Zhu (MIT). <a href="../licences.html">Licences</a> · <a href="../privacy.html">Privacy</a></footer>
     </div>
 
     <div class="features hidden">
       <p>
-        <b>Left-click</b> remove block<br />
-        <b>Right-click</b> place block<br />
-        <b>Wheel or 1–7</b> change block<br />
+        <b>Left-click</b> lift a piece<br />
+        <b>Right-click</b> set a piece down<br />
+        <b>Wheel or 1–7</b> change material<br />
         <b>W A S D</b> move<br />
-        <b>Space</b> jump, or fly up<br />
+        <b>Space</b> jump, or rise in the air<br />
         <b>Q</b> switch walk / fly<br />
-        <b>Shift</b> crouch, or fly down<br />
+        <b>Shift</b> crouch, or descend<br />
         <b>F</b> full screen<br />
-        <b>E</b> menu<br />
+        <b>M</b> menu<br />
       </p>
       <button id="back" class="button">Back</button>
     </div>
 
     <div class="settings hidden">
-      <p id="distance">Render Distance: 3</p>
-      <input type="range" id="distance-input" min="1" max="8" value="3" step="1" aria-label="Render distance" />
-      <p id="fov">Field of View: 70</p>
-      <input type="range" id="fov-input" min="40" max="100" value="70" step="1" aria-label="Field of view" />
+      <p id="distance">View distance: 3</p>
+      <input type="range" id="distance-input" min="1" max="8" value="3" step="1" aria-label="View distance" />
+      <p id="fov">Lens angle: 70</p>
+      <input type="range" id="fov-input" min="40" max="100" value="70" step="1" aria-label="Lens angle" />
       <p id="music">Sound: On</p>
       <input type="range" id="music-input" min="0" max="1" value="1" step="1" aria-label="Sound on or off" />
       <br />

@@ -9,12 +9,12 @@ enum BlockType {
   leaf = 3,
   dirt = 4,
   stone = 5,
-  coal = 6,
+  flint = 6,
   wood = 7,
-  diamond = 8,
-  quartz = 9,
+  crystal = 8,
+  chalk = 9,
   glass = 10,
-  bedrock = 11
+  foundation = 11
 }
 
 const matrix = new THREE.Matrix4()
@@ -110,9 +110,9 @@ onmessage = (
       if (stoneOffset > noise.stoneThreshold) {
         if (coalOffset > noise.coalThreshold) {
           // coal
-          idMap.set(`${x}_${y + yOffset}_${z}`, blocksCount[BlockType.coal])
-          blocks[BlockType.coal].setMatrixAt(
-            blocksCount[BlockType.coal]++,
+          idMap.set(`${x}_${y + yOffset}_${z}`, blocksCount[BlockType.flint])
+          blocks[BlockType.flint].setMatrixAt(
+            blocksCount[BlockType.flint]++,
             matrix
           )
         } else {
@@ -151,7 +151,8 @@ onmessage = (
         yOffset >= -3 &&
         stoneOffset < noise.stoneThreshold
       ) {
-        for (let i = 1; i <= noise.treeHeight; i++) {
+        const trunkH = noise.treeHeight
+        for (let i = 1; i <= trunkH; i++) {
           idMap.set(`${x}_${y + yOffset + i}_${z}`, blocksCount[BlockType.tree])
 
           matrix.setPosition(x, y + yOffset + i, z)
@@ -162,34 +163,28 @@ onmessage = (
           )
         }
 
-        // leaf
-        for (let i = -3; i < 3; i++) {
-          for (let j = -3; j < 3; j++) {
-            for (let k = -3; k < 3; k++) {
+        // conical holt canopy (tapered layers, not a cubic leaf blob)
+        const layers = [3, 2, 2, 1]
+        for (let j = 0; j < layers.length; j++) {
+          const radius = layers[j]
+          for (let i = -radius; i <= radius; i++) {
+            for (let k = -radius; k <= radius; k++) {
               if (i === 0 && k === 0) {
                 continue
               }
-              const leafOffset =
-                noise.get(
-                  (x + i + j) / noise.leafGap,
-                  (z + k) / noise.leafGap,
-                  noise.leafSeed
-                ) * noise.leafAmp
-              if (leafOffset > noise.leafThreshold) {
-                idMap.set(
-                  `${x + i}_${y + yOffset + noise.treeHeight + j}_${z + k}`,
-                  blocksCount[BlockType.leaf]
-                )
-                matrix.setPosition(
-                  x + i,
-                  y + yOffset + noise.treeHeight + j,
-                  z + k
-                )
-                blocks[BlockType.leaf].setMatrixAt(
-                  blocksCount[BlockType.leaf]++,
-                  matrix
-                )
+              if (i * i + k * k > radius * radius + 0.5) {
+                continue
               }
+              const ly = y + yOffset + trunkH - 1 + j
+              idMap.set(
+                `${x + i}_${ly}_${z + k}`,
+                blocksCount[BlockType.leaf]
+              )
+              matrix.setPosition(x + i, ly, z + k)
+              blocks[BlockType.leaf].setMatrixAt(
+                blocksCount[BlockType.leaf]++,
+                matrix
+              )
             }
           }
         }

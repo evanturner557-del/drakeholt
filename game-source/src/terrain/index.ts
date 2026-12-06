@@ -13,12 +13,12 @@ export enum BlockType {
   leaf = 3,
   dirt = 4,
   stone = 5,
-  coal = 6,
+  flint = 6,
   wood = 7,
-  diamond = 8,
-  quartz = 9,
+  crystal = 8,
+  chalk = 9,
   glass = 10,
-  bedrock = 11
+  foundation = 11
 }
 export default class Terrain {
   constructor(scene: THREE.Scene, camera: THREE.PerspectiveCamera) {
@@ -74,12 +74,12 @@ export default class Terrain {
     MaterialType.leaf,
     MaterialType.dirt,
     MaterialType.stone,
-    MaterialType.coal,
+    MaterialType.flint,
     MaterialType.wood,
-    MaterialType.diamond,
-    MaterialType.quartz,
+    MaterialType.crystal,
+    MaterialType.chalk,
     MaterialType.glass,
-    MaterialType.bedrock
+    MaterialType.foundation
   ]
 
   // other properties
@@ -98,7 +98,7 @@ export default class Terrain {
     new THREE.BoxGeometry(20, 5, 14),
     new THREE.MeshStandardMaterial({
       transparent: true,
-      color: 0xffffff,
+      color: 0xd7cfc4,
       opacity: 0.4
     }),
     1000
@@ -253,7 +253,7 @@ export default class Terrain {
       return
     }
 
-    position.y === 0 && (type = BlockType.bedrock)
+    position.y === 0 && (type = BlockType.foundation)
 
     // check custom blocks
     for (const block of this.customBlocks) {
